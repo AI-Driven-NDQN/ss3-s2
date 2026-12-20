@@ -32,6 +32,8 @@ function weeklyReport(tasks, now) {
     ...byOwner,
     'Sắp đến hạn (thứ Bảy – thứ Hai):',
     ...soon,
+    'Đã hoàn thành:',
+    ...completedLines(tasks),
   ].join('\n');
 }
 const line = t => `- ${t.title} · ${t.owner ?? 'Chưa giao'} · ${dm(t.due)}`;
