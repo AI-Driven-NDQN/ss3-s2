@@ -47,4 +47,9 @@ function personalReport(tasks, now, name) {
     ...upcoming(tasks, now, 3).filter(t => t.owner === name).map(line),
   ].join('\n');
 }
-module.exports = { weeklyReport, personalReport, overdueByOwner, upcoming, groupByOwner };
+function completedLines(tasks) {
+  return tasks
+    .filter(t => t.done === true)
+    .map(t => `- ${t.title} · ${t.owner ?? 'Chưa giao'} · ${dm(t.due)}`);
+}
+module.exports = { weeklyReport, personalReport, overdueByOwner, upcoming, groupByOwner, completedLines };
